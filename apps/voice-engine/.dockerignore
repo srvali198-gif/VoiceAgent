@@ -1,0 +1,60 @@
+# Git and VCS
+.git/
+.gitignore
+
+# Environment and secrets (CRITICAL: Never bake secrets into image)
+.env
+.env.*
+!.env.staging.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+secrets/
+credentials/
+
+# Python cache and bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv-win/
+.venv/
+venv/
+env/
+
+# Test artefacts and coverage
+tests/
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# IDE and OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Documentation and planning artifacts
+*.log
+logs/
+*.tar.gz
+*.zip
+scratch/
+data/
+app/conversation/coached_routes.json
+EDU_VOICE_AI_*.md
+VOICE_ENGINE_*.md
+

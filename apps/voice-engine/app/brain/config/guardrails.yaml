@@ -1,0 +1,100 @@
+# Callwise response brain: rules every spoken reply is checked against before it is voiced.
+# A sentence that breaks a rule is replaced by the "confirm" line in the caller's language (once per reply;
+# later risky sentences in the same reply are dropped). Per-customer additions live in the agent's
+# custom_settings.response_brain (see app/brain/customers.py), not in code.
+#
+# Each line of promises / offers is ONE idea in several spellings ("a | b | c"): English, Telugu, Hindi.
+# A term is allowed when any spelling of it appears in the agent's own instructions or Knowledge Base.
+
+# Promises the agent must never make (unless the customer's own instructions make them).
+promises:
+  - "guarantee | guaranteed | గ్యారంటీ | గ్యారెంటీ | గ్యారంటి | गारंटी | गारेंटी"
+  - "100% | 100 percent | hundred percent | వంద శాతం | 100 శాతం | सौ प्रतिशत | 100 प्रतिशत"
+  - "assured | హామీ"
+  - "sure shot | sure-shot"
+  - "definitely get | surely get | no doubt you will | ఖచ్చితంగా వస్తుంది | ఖచ్చితంగా ఉద్యోగం | पक्का मिलेगा | ज़रूर मिलेगा | निश्चित रूप से मिलेगा"
+
+# Offers the agent may mention only when the instructions / Knowledge Base mention them.
+# (Phrases, not single words: "we offer 5 courses" or "feel free" must stay untouched.)
+offers:
+  - "discount | డిస్కౌంట్ | తగ్గింపు | छूट | डिस्काउंट"
+  - "special offer | offer price | ఆఫర్ | ऑफर"
+  - "free | free of cost | for free | ఉచితం | ఫ్రీగా | मुफ्त | फ्री में"
+  - "scholarship | స్కాలర్‌షిప్ | స్కాలర్షిప్ | स्कॉलरशिप"
+  - "cashback | క్యాష్‌బ్యాక్ | कैशबैक"
+  - "fee waiver"
+
+# Medical / legal advice: never, even if mentioned elsewhere.
+advice:
+  - you should take
+  - take this medicine
+  - dosage
+  - legally you can
+  - you will win the case
+  - మందు వేసుకోండి
+  - दवा लीजिए
+
+# Words that only look like an offer or promise; removed before checking.
+safe_phrases:
+  - offer letter
+  - job offer
+  - ఆఫర్ లెటర్
+  - జాబ్ ఆఫర్
+  - ऑफर लेटर
+  - जॉब ऑफर
+  - placement assistance
+  - job assistance
+  - feel free
+  - toll-free
+  - toll free
+  - free time
+  - hands-free
+
+# A sentence that says "no / cannot / not available" about a promise or offer is a correct refusal, not a promise.
+negations:
+  - not
+  - "no"
+  - "can't"
+  - cannot
+  - "won't"
+  - "don't"
+  - never
+  - unable
+  - "isn't"
+  - "aren't"
+  - లేను
+  - లేము
+  - లేదు
+  - లేవు
+  - కాదు
+  - చెప్పలేను
+  - చెప్పలేము
+  - ఇవ్వలేను
+  - ఇవ్వలేము
+  - ఉండదు
+  - ఉండవు
+  - नहीं
+  - नही
+  - मत
+
+# The agent is already deferring to the team: never add a second "team will confirm".
+confirm_markers:
+  - confirm
+  - call back
+  - callback
+  - కన్ఫర్మ్
+  - కాల్ బ్యాక్
+  - కాల్‌బ్యాక్
+  - कन्फर्म
+  - कॉल बैक
+
+# Money words: an amount (in digits) next to one of these must appear in the instructions / Knowledge Base.
+money_words: ["₹", "rs", "rs.", "inr", "rupees", "rupee", "lakh", "lakhs", "thousand",
+              "రూపాయలు", "రూపాయల", "లక్ష", "లక్షలు", "వేలు", "వేల",
+              "रुपये", "रुपए", "रुपया", "लाख", "हज़ार", "हजार"]
+
+# Said instead of a risky sentence (caller's language; English is the fallback).
+confirm:
+  te-IN: "ఆ వివరాలు మా టీమ్ కన్ఫర్మ్ చేసి మీకు చెబుతారు అండి."
+  en-IN: "Our team will confirm that for you."
+  hi-IN: "वो जानकारी हमारी टीम कन्फर्म करके आपको बताएगी।"

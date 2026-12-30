@@ -1,0 +1,130 @@
+/*
+ * Callwise design tokens (dashboard redesign, stage 1).
+ * One source for colour, type, spacing and radius. Light is the default; dark is applied by
+ * PaletteContext setting data-cw-theme="dark" on <html>. Components use the Tailwind names
+ * registered in globals.css (bg-cw-surface, text-cw-muted, border-cw-border, ...).
+ */
+:root {
+  /* Surfaces */
+  --cw-bg: #f6f6f8;
+  --cw-surface: #ffffff;
+  --cw-surface-2: #f2f2ef;
+  --cw-border: #e6e6e1;
+  --cw-border-strong: #d4d4cd;
+
+  /* Text */
+  --cw-text: #17181a;
+  --cw-muted: #5f6368;
+  --cw-subtle: #8a8f95;
+
+  /* Brand + accents */
+  --cw-brand: #5b3fd6;
+  --cw-brand-hover: #4c31c2;
+  --cw-brand-soft: #efebfd;
+  --cw-on-brand: #ffffff;
+
+  /* Status */
+  --cw-success: #137a4b;
+  --cw-success-soft: #e3f5ec;
+  --cw-warning: #a15c00;
+  --cw-warning-soft: #fdf1dc;
+  --cw-danger: #c2312b;
+  --cw-danger-soft: #fce8e7;
+  --cw-info: #1f6feb;
+  --cw-info-soft: #e8f0fe;
+  --cw-premium: #7a3fd1;
+  --cw-premium-soft: #f1e9fd;
+
+  /* Focus ring + overlay */
+  --cw-ring: #5b3fd666;
+  --cw-overlay: rgba(15, 17, 20, 0.45);
+  --cw-shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 1px 3px rgba(16, 24, 40, 0.06);
+  --cw-shadow-lg: 0 10px 30px rgba(16, 24, 40, 0.12);
+
+  /* Type scale */
+  --cw-text-xs: 0.75rem;
+  --cw-text-sm: 0.8125rem;
+  --cw-text-base: 0.875rem;
+  --cw-text-lg: 1rem;
+  --cw-text-xl: 1.25rem;
+  --cw-text-2xl: 1.5rem;
+
+  /* Spacing + radius */
+  --cw-space-1: 4px;
+  --cw-space-2: 8px;
+  --cw-space-3: 12px;
+  --cw-space-4: 16px;
+  --cw-space-6: 24px;
+  --cw-space-8: 32px;
+  --cw-radius-sm: 6px;
+  --cw-radius: 10px;
+  --cw-radius-lg: 12px;
+  --cw-radius-full: 9999px;
+  /* Hero card (purple, both modes) */
+  --cw-hero-from: #1d1440;
+  --cw-hero-via: #2e1d6b;
+  --cw-hero-to: #4a2fa8;
+
+  /* Layout */
+  --cw-sidebar-w: 248px;
+  --cw-header-h: 60px;
+}
+
+[data-cw-theme="dark"] {
+  --cw-bg: #0e0f13;
+  --cw-surface: #171a1f;
+  --cw-surface-2: #1e2228;
+  --cw-border: #2a2f37;
+  --cw-border-strong: #3a414b;
+
+  --cw-text: #eceef1;
+  --cw-muted: #a7adb5;
+  --cw-subtle: #7d848d;
+
+  --cw-brand: #9a85ff;
+  --cw-brand-hover: #b0a0ff;
+  --cw-brand-soft: #251f42;
+  --cw-on-brand: #0b0d10;
+
+  --cw-success: #3fcf8e;
+  --cw-success-soft: #14302a;
+  --cw-warning: #f0b45b;
+  --cw-warning-soft: #33280f;
+  --cw-danger: #ff7a73;
+  --cw-danger-soft: #3a1918;
+  --cw-info: #4c8dff;
+  --cw-info-soft: #1b2a44;
+  --cw-premium: #b58cff;
+  --cw-premium-soft: #2a1e40;
+
+  --cw-ring: #9a85ff77;
+  --cw-overlay: rgba(0, 0, 0, 0.6);
+  --cw-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --cw-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+
+.cw-root {
+  background: var(--cw-bg);
+  color: var(--cw-text);
+  font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: var(--cw-text-base);
+}
+
+@keyframes cw-shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.cw-skeleton {
+  background: linear-gradient(90deg, var(--cw-surface-2) 0%, var(--cw-border) 50%, var(--cw-surface-2) 100%);
+  background-size: 800px 100%;
+  animation: cw-shimmer 1.4s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cw-skeleton { animation: none; }
+}
+
+/* Template art panels: keep the tint but drop the glare in dark mode. */
+[data-cw-theme="dark"] .cw-tpl-art {
+  filter: brightness(0.42) saturate(1.25);
+}

@@ -1,0 +1,12 @@
+**/.env*
+**/*.pem
+**/*.key
+**/.venv*
+**/__pycache__
+**/.pytest_cache
+**/voice_access.json
+**/fast_inbound.json
+**/coached_routes.json
+**/tests
+**/recordings
+**/*.log

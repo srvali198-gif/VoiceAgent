@@ -1,0 +1,66 @@
+name: callwise-staging
+x-defaults: &defaults
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  logging:
+    driver: json-file
+    options: {max-size: "10m", max-file: "3"}
+services:
+  backend:
+    <<: *defaults
+    build: ./apps/backend
+    env_file: ./infrastructure/env/backend.env
+    environment:
+      ENVIRONMENT: production
+      TELEPHONY_GATEWAY_URL: http://gateway:8000
+      ENABLE_OUTBOUND_CAMPAIGNS: "false"
+      OUTBOUND_KILL_SWITCH: "true"
+      PUBLIC_DEMO_OUTBOUND_ENABLED: "false"
+    ports: ["127.0.0.1:8001:8000"]
+  voice-engine:
+    <<: *defaults
+    build: ./apps/voice-engine
+    platform: linux/amd64
+    env_file: ./infrastructure/env/voice-engine.env
+    environment:
+      RAG_USE_MOCK: "false"
+      RAG_ENDPOINT: http://backend:8000/api/v1/internal/knowledge/retrieve
+      WHATSAPP_INTENT_ENDPOINT: "http://backend:8000/api/v1/organizations/{organization_id}/calls/{call_id}/whatsapp-intents"
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["voice-cache:/app/data"]
+    healthcheck:
+      test: ["CMD","curl","-fsS","http://127.0.0.1:8000/ready"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    depends_on:
+      backend: {condition: service_healthy}
+  gateway:
+    <<: *defaults
+    build:
+      context: ./apps/telephony-gateway
+      dockerfile: backend/Dockerfile
+    env_file: ./infrastructure/env/gateway.env
+    environment:
+      ENVIRONMENT: production
+      TELEPHONY_BACKEND_INTERNAL_URL: http://backend:8000
+      TELEPHONY_VOICE_ENGINE_WS_URL: ws://voice-engine:8000/ws/voice
+      TELEPHONY_ENABLE_OUTBOUND_CALLS: "false"
+      TELEPHONY_OUTBOUND_KILL_SWITCH: "true"
+      TELEPHONY_EXOTEL_ALLOW_UNAUTHENTICATED: "false"
+    ports: ["127.0.0.1:8002:8000"]
+    depends_on:
+      backend: {condition: service_healthy}
+      voice-engine: {condition: service_healthy}
+  dashboard:
+    <<: *defaults
+    build: ./apps/dashboard
+    env_file: ./infrastructure/env/dashboard.env
+    environment:
+      BACKEND_INTERNAL_URL: http://backend:8000/api/v1
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on:
+      backend: {condition: service_healthy}
+volumes:
+  voice-cache: {}

@@ -1,0 +1,27 @@
+name: Verify Callwise
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      RAYON_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -m pip install -r requirements-local.txt
+      - run: python -m pip check
+      - run: npm ci --prefix apps/dashboard
+      - run: python -X utf8 callwise.py verify
+      - run: npm run build --prefix apps/dashboard
+      - run: docker compose config --no-env-resolution --quiet
+      - run: python scripts/package_release.py

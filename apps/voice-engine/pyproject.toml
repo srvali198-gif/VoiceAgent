@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "VoiceKing-Live"
+version = "0.1.0"
+description = "Realtime Speech-to-Speech Voice Engine for Callwise"
+readme = "readme.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.165.0",
+    "uvicorn[standard]==0.54.0",
+    "websockets==17.4",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.3",
+    "numpy==2.5.5",
+    "onnxruntime==1.31.1; python_version < \"3.13\"",
+    "onnxruntime==1.32.0; python_version >= \"3.13\"",
+    "httpx==0.28.1",
+    "aiohttp==3.14.5",
+    "pyyaml==6.0.4",
+    "scipy==1.18.1",
+    "h2==4.4.1",
+    "python-dotenv==1.2.4",
+    "tzdata==2026.6; sys_platform == \"win32\"",
+]
+
+[project.optional-dependencies]
+audio = ["sounddevice==0.5.6"]
+dev = [
+    "pytest==9.2.0",
+    "pytest-asyncio==1.5.0",
+    "pytest-cov>=4.1.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]
+markers = [
+    "simulated_call: talks to a running voice engine with real (paid) speech services; run with RUN_SIMULATED_CALLS=1 -m simulated_call",
+]

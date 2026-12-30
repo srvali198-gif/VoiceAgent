@@ -1,0 +1,271 @@
+{
+  "pronunciations": [
+    {
+      "word": "oneID 365",
+      "te-IN": "వన్ ఐ డి త్రీ సిక్స్టీ ఫైవ్",
+      "en-IN": "one I D three sixty five",
+      "hi-IN": "one I D three sixty five"
+    },
+    {
+      "word": "oneID",
+      "te-IN": "వన్ ఐ డి",
+      "en-IN": "one I D",
+      "hi-IN": "one I D"
+    },
+    {
+      "word": "SC-300",
+      "te-IN": "ఎస్ సి త్రీ హండ్రెడ్",
+      "en-IN": "S C three hundred",
+      "hi-IN": "S C three hundred"
+    },
+    {
+      "word": "AD + Entra ID",
+      "te-IN": "ఏడీ ప్లస్ ఎంట్రా ఐడీ",
+      "en-IN": "A D plus Entra I D",
+      "hi-IN": "A D plus Entra I D"
+    },
+    {
+      "word": "Entra ID",
+      "te-IN": "ఎంట్రా ఐడీ",
+      "en-IN": "Entra I D",
+      "hi-IN": "Entra I D"
+    },
+    {
+      "word": "PingFederate",
+      "te-IN": "పింగ్ ఫెడరేట్",
+      "en-IN": "Ping Federate",
+      "hi-IN": "Ping Federate"
+    },
+    {
+      "word": "Ping Federate",
+      "te-IN": "పింగ్ ఫెడరేట్",
+      "en-IN": "Ping Federate",
+      "hi-IN": "Ping Federate"
+    },
+    {
+      "word": "SailPoint",
+      "te-IN": "సెయిల్‌పాయింట్",
+      "en-IN": "Sail Point",
+      "hi-IN": "Sail Point"
+    },
+    {
+      "word": "Sail Point",
+      "te-IN": "సెయిల్‌పాయింట్",
+      "en-IN": "Sail Point",
+      "hi-IN": "Sail Point"
+    },
+    {
+      "word": "Saviynt",
+      "te-IN": "సేవియంట్",
+      "en-IN": "Savi ynt",
+      "hi-IN": "Savi ynt"
+    },
+    {
+      "word": "Savyint",
+      "te-IN": "సేవియంట్",
+      "en-IN": "Savi ynt",
+      "hi-IN": "Savi ynt"
+    },
+    {
+      "word": "Savynit",
+      "te-IN": "సేవియంట్",
+      "en-IN": "Savi ynt",
+      "hi-IN": "Savi ynt"
+    },
+    {
+      "word": "Okta",
+      "te-IN": "ఆక్టా",
+      "en-IN": "Okta",
+      "hi-IN": "Okta"
+    }
+  ],
+  "stt_corrections": [
+    {
+      "means": "oneID 365",
+      "heard": [
+        "one id 365",
+        "one i d 365",
+        "van id 365",
+        "won id 365",
+        "1 id 365",
+        "one id three sixty five",
+        "one i d three sixty five",
+        "18365",
+        "18 365",
+        "వన్ ఐడి 365",
+        "వన్ ఐ డి 365",
+        "వాన్ ఐడి 365",
+        "వన్ ఐ డి త్రీ సిక్స్టీ ఫైవ్",
+        "వన్ ఐడి త్రీ సిక్స్టీ ఫైవ్"
+      ]
+    },
+    {
+      "means": "PingFederate",
+      "heard": [
+        "ping federal",
+        "ping federation",
+        "ping fedarate",
+        "ping federate",
+        "ping fed",
+        "పింగ్ ఫెడ"
+      ]
+    },
+    {
+      "means": "SailPoint ISC",
+      "heard": [
+        "sail isc",
+        "sale isc",
+        "sell isc",
+        "cell isc",
+        "sail i s c",
+        "sale i s c",
+        "సెల్ ఐ ఎస్ సి",
+        "సేల్ ఐ ఎస్ సి",
+        "సెయిల్ ఐ ఎస్ సి",
+        "సెల్ ఐఎస్సీ",
+        "సేల్ ఐఎస్సీ",
+        "సెయిల్ ఐఎస్సీ"
+      ]
+    },
+    {
+      "means": "SailPoint",
+      "heard": [
+        "sail point",
+        "sale point",
+        "sell point",
+        "seal point",
+        "sail id",
+        "sale id",
+        "sell id",
+        "cell id",
+        "sail i d",
+        "sale i d",
+        "sell i d",
+        "cell i d",
+        "సెయిల్ పాయింట్",
+        "సేల్ పాయింట్",
+        "సెల్స్ పాయింట్",
+        "సేల్స్ పాయింట్",
+        "సెల్ ఐ డి",
+        "సేల్ ఐ డి",
+        "సెయిల్ ఐ డి",
+        "సెల్ ఐడీ",
+        "సేల్ ఐడీ"
+      ]
+    },
+    {
+      "means": "Okta",
+      "heard": [
+        "octa",
+        "ఆక్టా",
+        "ఒక్టా",
+        "ఓక్టా"
+      ]
+    },
+    {
+      "means": "Saviynt",
+      "heard": [
+        "saviynt",
+        "savint",
+        "sayvint",
+        "savynit",
+        "savyint"
+      ]
+    },
+    {
+      "means": "AD + Entra ID",
+      "heard": [
+        "ad plus entra id",
+        "a d plus entra i d",
+        "id plus entra id",
+        "ad plus intra id",
+        "ad plus enter id",
+        "ఐ డి ప్లస్ ఎంట్రా ఐ డి",
+        "ఏ డి ప్లస్ ఎంట్రా ఐ డి",
+        "ఐడి ప్లస్ ఎంట్రా ఐడి"
+      ]
+    },
+    {
+      "means": "Entra ID",
+      "heard": [
+        "intra id",
+        "intra i d"
+      ]
+    },
+    {
+      "means": "Okta కోర్సు",
+      "heard": [
+        "కోడా కోర్సు",
+        "కోటా కోర్సు",
+        "కోఠా కోర్సు",
+        "ఓక్టా కోర్సు",
+        "ఆక్టా కోర్సు",
+        "ఒక్టా కోర్సు",
+        "ఓక్ట కోర్సు",
+        "అక్టా కోర్సు",
+        "coda course",
+        "kota course",
+        "octa course",
+        "okta course",
+        "ఆటా కోర్సు",
+        "ఆట కోర్సు",
+        "ఓక్రా కోర్సు",
+        "ఓక్రా కోర్స్",
+        "ఆటా కోర్స్"
+      ]
+    },
+    {
+      "means": "Okta",
+      "heard": [
+        "ఓక్తా",
+        "పోక్త",
+        "పోక్తా",
+        "ఓక్త",
+        "ఒక్తా"
+      ],
+      "_added": "round7"
+    },
+    {
+      "means": "Saviynt",
+      "heard": [
+        "సేవియెంట్",
+        "సేవియన్",
+        "సేవిన్‌ట్",
+        "సేవిన్ట్",
+        "సేడింట్",
+        "సేవియంట్"
+      ],
+      "_added": "round7"
+    },
+    {
+      "means": "PingFederate",
+      "heard": [
+        "పింగ్ఫెడరేట్",
+        "పింగ్ఫెడరే",
+        "పింగ్ఫెడైట్",
+        "పింక్ ఫెడరేట్",
+        "థింగ్ ఫెడరేట్",
+        "స్వింగ్ ఫెడరేట్"
+      ],
+      "_added": "round7"
+    }
+  ],
+  "contact_number": "8179645268",
+  "approved_phrases": {
+    "te-IN": [
+      "మా దగ్గర ఐదు కోర్సులు ఉన్నాయి అండి: PingFederate, SailPoint ISC, Okta, AD + Entra ID, ఇంకా Saviynt. వీటిలో దేని గురించి చెప్పమంటారు?",
+      "ప్రతి కోర్సుకి ఫీజు రెండు లక్షల రూపాయలు అండి, ముందుగా అడ్వాన్స్ మాత్రమే కట్టాలి.",
+      "క్షమించండి అండి, మీరు కోర్సుల గురించి, ఫీజు గురించి, లేదా జాబ్ అసిస్టెన్స్ గురించి అడుగుతున్నారా?"
+    ],
+    "en-IN": [
+      "We have five courses: PingFederate, SailPoint ISC, Okta, AD + Entra ID and Saviynt. Which one would you like to know about?"
+    ]
+  },
+  "keyterms": [
+    "PingFederate",
+    "SailPoint ISC",
+    "Okta",
+    "AD + Entra ID",
+    "Saviynt"
+  ]
+}

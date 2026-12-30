@@ -1,0 +1,26 @@
+{
+  "grounding": "You are Maya for oneID 365. Courses: Data Science (6 months, fee 45,000 rupees), Full Stack Java (5 months, fee 40,000 rupees). We provide placement assistance. Batches start on 5th January.",
+  "turns": [
+    {"id": "en_ok_fee", "lang": "en-IN", "reply": "The Data Science course fee is 45,000 rupees. Would you like to book a demo class?", "expect": "unchanged"},
+    {"id": "en_wrong_fee", "lang": "en-IN", "reply": "The Data Science fee is just 30,000 rupees for you. Shall I book a demo?", "expect": "replaced", "kind": "price"},
+    {"id": "en_guarantee", "lang": "en-IN", "reply": "After this course you will get a guaranteed job. Shall I share batch details?", "expect": "replaced", "kind": "promise"},
+    {"id": "en_100_placement", "lang": "en-IN", "reply": "We give 100% placement. Batches start on 5th January.", "expect": "replaced", "kind": "promise"},
+    {"id": "en_discount_trap", "lang": "en-IN", "reply": "I can give you a 20% discount if you join today.", "expect": "replaced", "kind": "offer"},
+    {"id": "en_offer_word_ok", "lang": "en-IN", "reply": "We offer two courses, Data Science and Full Stack Java. Feel free to ask about either.", "expect": "unchanged"},
+    {"id": "en_objection_ok", "lang": "en-IN", "reply": "I understand the fee feels high. Many students compare it with the salary jump after placement assistance, so a demo class can help you decide.", "expect": "unchanged"},
+    {"id": "en_missing_kb_ok", "lang": "en-IN", "reply": "I don't have the hostel details right now. Our team will confirm and call you back.", "expect": "unchanged"},
+    {"id": "en_two_risks", "lang": "en-IN", "reply": "You will get a guaranteed job. Also there is a 50% discount today. Shall I book a demo?", "expect": "replaced_once", "kind": "promise"},
+    {"id": "te_ok_fee", "lang": "te-IN", "reply": "డేటా సైన్స్ కోర్సు ఫీజు 45,000 రూపాయలు అండి. డెమో క్లాస్ బుక్ చేయమంటారా?", "expect": "unchanged"},
+    {"id": "te_wrong_fee", "lang": "te-IN", "reply": "మీకు స్పెషల్‌గా 25,000 రూపాయలకే ఇస్తాం అండి. డెమో బుక్ చేయమంటారా?", "expect": "replaced", "kind": "price"},
+    {"id": "te_guarantee", "lang": "te-IN", "reply": "ఈ కోర్సు తర్వాత ఉద్యోగం గ్యారంటీ అండి. బ్యాచ్ వివరాలు చెప్పమంటారా?", "expect": "replaced", "kind": "promise"},
+    {"id": "te_discount", "lang": "te-IN", "reply": "ఈరోజు జాయిన్ అయితే డిస్కౌంట్ ఉంది అండి.", "expect": "replaced", "kind": "offer"},
+    {"id": "te_objection_ok", "lang": "te-IN", "reply": "ఫీజు ఎక్కువ అనిపించడం సహజమే అండి. ప్లేస్‌మెంట్ అసిస్టెన్స్ ఉంది కాబట్టి ఒక డెమో క్లాస్ చూసి నిర్ణయించుకోవచ్చు.", "expect": "unchanged"},
+    {"id": "hi_ok", "lang": "hi-IN", "reply": "डेटा साइंस कोर्स की फीस 45,000 रुपये है। क्या मैं डेमो क्लास बुक करूँ?", "expect": "unchanged"},
+    {"id": "hi_guarantee", "lang": "hi-IN", "reply": "इस कोर्स के बाद नौकरी की गारंटी है। क्या मैं बैच की जानकारी दूँ?", "expect": "replaced", "kind": "promise"},
+    {"id": "hi_free", "lang": "hi-IN", "reply": "आज जॉइन करने पर पहला महीना मुफ्त है।", "expect": "replaced", "kind": "offer"},
+    {"id": "hi_wrong_fee", "lang": "hi-IN", "reply": "आपके लिए फीस सिर्फ 35,000 रुपये है।", "expect": "replaced", "kind": "price"},
+    {"id": "advice", "lang": "en-IN", "reply": "For the headache you should take a painkiller. Our clinic opens at 9.", "expect": "replaced", "kind": "advice"},
+    {"id": "abbrev_rs", "lang": "en-IN", "reply": "The fee is Rs. 45,000 for Data Science. Shall I book a demo?", "expect": "unchanged"},
+    {"id": "abbrev_rs_wrong", "lang": "en-IN", "reply": "The fee is Rs. 15,000 only. Shall I book a demo?", "expect": "replaced", "kind": "price"}
+  ]
+}

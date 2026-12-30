@@ -1,0 +1,4 @@
+# Shared Windows environment. Backend pytest pins also run the gateway tests.
+-r apps/backend/requirements.txt
+-r apps/voice-engine/requirements.txt
+
