@@ -1,5 +1,9 @@
 # Callwise AI | VoiceKing-Live
 
+**[Open the live Callwise AI dashboard](https://callwise.in/dashboard/agents)** · [Callwise website](https://callwise.in/)
+
+Sign in with your Callwise account to view the agents and call history for your workspace.
+
 Callwise manages voice agents, workspace knowledge and call history. An incoming Exotel call reaches the gateway, which asks the API for the assigned workspace and agent. The voice engine transcribes audio, retrieves business facts and streams replies. The gateway returns session events to the API for call history, recording access and follow-up.
 
 [Architecture](docs/architecture.md) | [Deployment and recovery](docs/operations.md) | [Staging configuration](compose.yaml)
