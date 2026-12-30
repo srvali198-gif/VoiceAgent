@@ -3,6 +3,7 @@ from pathlib import Path
 from typing import Optional, ClassVar
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from pydantic import Field
+from dotenv import load_dotenv
 
 CALLWISE_DOMAIN = "callwise.in"
 
@@ -15,10 +16,20 @@ KNOWN_SARVAM_PLACEHOLDERS: set = {
 }
 
 
+# Local runs: every backend service shares apps/backend/.env. The file is absent in
+# containers and on servers, where the previous behaviour applies.
+_SHARED_ENV = next((p / "backend" / ".env" for p in Path(__file__).resolve().parents if p.name == "apps"), None)
+if _SHARED_ENV is not None and _SHARED_ENV.is_file():
+    # Also export it, for settings read with os.getenv. Terminal variables still win.
+    load_dotenv(_SHARED_ENV, override=False, interpolate=False, encoding="utf-8-sig")
+else:
+    _SHARED_ENV = None
+
+
 class Settings(BaseSettings):
     """Voice Engine runtime configuration."""
     model_config = SettingsConfigDict(
-        env_file=Path(__file__).resolve().parents[2] / ".env",
+        env_file=_SHARED_ENV or Path(__file__).resolve().parents[2] / ".env",
         env_file_encoding="utf-8",
         extra="ignore"
     )
@@ -41,6 +52,11 @@ class Settings(BaseSettings):
     stt_provider: str = Field(default="sarvam", alias="STT_PROVIDER")
     llm_provider: str = Field(default="sarvam", alias="LLM_PROVIDER")
     tts_provider: str = Field(default="sarvam", alias="TTS_PROVIDER")
+
+    # Self-hosted model endpoints (STT_PROVIDER=faster_whisper, TTS_PROVIDER=selfhosted, LLM_PROVIDER=vllm)
+    stt_endpoint: str = Field(default="http://127.0.0.1:8100", alias="STT_ENDPOINT")
+    tts_endpoint: str = Field(default="http://127.0.0.1:8100", alias="TTS_ENDPOINT")
+    llm_base_url: str = Field(default="http://127.0.0.1:8200/v1", alias="LLM_BASE_URL")
 
     # Persona & Voice specifications
     agent_name: str = Field(default="Callwise", alias="AGENT_NAME")

@@ -1,0 +1,13 @@
+# Model server only. Python 3.12, separate virtual environment from the voice engine.
+# CUDA 12.4 build. Newer torch (2.16) cannot import parler-tts (torch.jit.script is gone).
+--extra-index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0+cu124
+torchaudio==2.6.0+cu124
+fastapi==0.165.0
+uvicorn==0.54.0
+numpy
+scipy
+faster-whisper
+kokoro==0.9.4
+# parler-tts pins transformers==4.46.1
+parler-tts @ git+https://github.com/huggingface/parler-tts.git

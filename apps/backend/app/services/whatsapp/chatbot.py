@@ -145,15 +145,19 @@ def build_messages(persona: Dict[str, Any], chunks: List[Any], history: List[Dic
 
 
 async def call_llm(messages: List[Dict[str, str]]) -> tuple[str, str]:
-    """Sarvam first, Groq as fallback. Returns (text, model). Raises if both fail."""
+    """Self-hosted model if configured; otherwise Sarvam first, Groq as fallback.
+    Returns (text, model). Raises if every attempt fails."""
     attempts = []
-    if settings.SARVAM_API_KEY:
+    self_hosted = settings.SELF_HOSTED_LLM_URL.rstrip("/")
+    if self_hosted:
+        attempts.append((f"{self_hosted}/chat/completions", {}, settings.SELF_HOSTED_LLM_MODEL))
+    if settings.SARVAM_API_KEY and not self_hosted:
         attempts.append((
             settings.WHATSAPP_CHATBOT_API_URL,
             {"Authorization": f"Bearer {settings.SARVAM_API_KEY}", "api-subscription-key": settings.SARVAM_API_KEY},
             settings.WHATSAPP_CHATBOT_MODEL,
         ))
-    if getattr(settings, "GROQ_API_KEY", ""):
+    if getattr(settings, "GROQ_API_KEY", "") and not self_hosted:
         attempts.append((
             "https://api.groq.com/openai/v1/chat/completions",
             {"Authorization": f"Bearer {settings.GROQ_API_KEY}"},

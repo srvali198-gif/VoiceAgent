@@ -655,7 +655,8 @@ async def generate_agent_prompt(
 
     # Optional: Groq LLM enrichment respecting strict domain & deduplication boundaries
     groq_key = os.getenv("GROQ_API_KEY") or getattr(settings, "GROQ_API_KEY", "")
-    if groq_key and groq_key.strip():
+    self_hosted = settings.SELF_HOSTED_LLM_URL.rstrip("/")
+    if self_hosted or (groq_key and groq_key.strip()):
         try:
             async with httpx.AsyncClient(timeout=10.0) as client:
                 sys_instruct = (
@@ -679,10 +680,12 @@ async def generate_agent_prompt(
                     f"Base 14 Sections:\n{assemble_prompt_text(sections)}"
                 )
                 resp = await client.post(
-                    "https://api.groq.com/openai/v1/chat/completions",
-                    headers={"Authorization": f"Bearer {groq_key.strip()}", "Content-Type": "application/json"},
+                    f"{self_hosted or 'https://api.groq.com/openai/v1'}/chat/completions",
+                    headers={"Authorization": f"Bearer {'self-hosted' if self_hosted else groq_key.strip()}",
+                             "Content-Type": "application/json"},
                     json={
-                        "model": getattr(settings, "GROQ_MODEL", "llama-3.3-70b-versatile"),
+                        "model": (settings.SELF_HOSTED_LLM_MODEL if self_hosted
+                                  else getattr(settings, "GROQ_MODEL", "llama-3.3-70b-versatile")),
                         "temperature": 0.15,
                         "messages": [
                             {"role": "system", "content": sys_instruct},

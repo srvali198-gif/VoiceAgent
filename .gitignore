@@ -3,6 +3,9 @@
 .env.*
 *.env
 *.env.*
+# Downloaded or copied env files, e.g. "env (1)"
+env
+env (*)
 !.env.example
 *.pem
 *.key

@@ -3,14 +3,26 @@ Edu-Voice-Ai — Backend Core Configuration
 Loads and validates all typed environment variables via Pydantic BaseSettings.
 """
 
+from pathlib import Path
 from typing import List, Union
 from pydantic import AliasChoices, AnyHttpUrl, Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from dotenv import load_dotenv
+
+
+# Local runs: every backend service shares apps/backend/.env. The file is absent in
+# containers and on servers, where the previous behaviour applies.
+_SHARED_ENV = next((p / "backend" / ".env" for p in Path(__file__).resolve().parents if p.name == "apps"), None)
+if _SHARED_ENV is not None and _SHARED_ENV.is_file():
+    # Also export it, for settings read with os.getenv. Terminal variables still win.
+    load_dotenv(_SHARED_ENV, override=False, interpolate=False, encoding="utf-8-sig")
+else:
+    _SHARED_ENV = None
 
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=(".env", "../.env"),
+        env_file=_SHARED_ENV or (".env", "../.env"),
         env_file_encoding="utf-8",
         extra="ignore",
         case_sensitive=False,

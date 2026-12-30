@@ -4,10 +4,22 @@ Secrets are protected using SecretStr to prevent accidental exposure in
 logs, tracebacks, or string representations.
 """
 
+from pathlib import Path
 from functools import lru_cache
 
 from pydantic import AliasChoices, Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from dotenv import load_dotenv
+
+
+# Local runs: every backend service shares apps/backend/.env. The file is absent in
+# containers and on servers, where the previous behaviour applies.
+_SHARED_ENV = next((p / "backend" / ".env" for p in Path(__file__).resolve().parents if p.name == "apps"), None)
+if _SHARED_ENV is not None and _SHARED_ENV.is_file():
+    # Also export it, for settings read with os.getenv. Terminal variables still win.
+    load_dotenv(_SHARED_ENV, override=False, interpolate=False, encoding="utf-8-sig")
+else:
+    _SHARED_ENV = None
 
 
 class TelephonySettings(BaseSettings):
@@ -15,7 +27,7 @@ class TelephonySettings(BaseSettings):
 
     model_config = SettingsConfigDict(
         env_prefix="TELEPHONY_",
-        env_file=(".env", "../.env"),
+        env_file=_SHARED_ENV or (".env", "../.env"),
         env_file_encoding="utf-8",
         extra="ignore",
     )

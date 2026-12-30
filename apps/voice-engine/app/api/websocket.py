@@ -18,6 +18,8 @@ from app.llm.mock import MockLLMProvider
 from app.tts.sarvam import SarvamTTSProvider
 from app.tts.elevenlabs import ElevenLabsTTSProvider
 from app.tts.mock import MockTTSProvider
+from app.stt.selfhosted import SelfHostedSTTProvider
+from app.tts.selfhosted import SelfHostedTTSProvider
 from app.rag.mock import MockRAGProvider
 from app.rag.client import BackendRAGClient
 from app.whatsapp.client import BackendWhatsAppClient
@@ -155,6 +157,8 @@ def build_default_engine(session: SessionState) -> SpeechToSpeechEngine:
     # STT
     if getattr(settings, "stt_provider", "sarvam").lower() == "mock":
         stt = MockSTTProvider()
+    elif getattr(settings, "stt_provider", "sarvam").lower() == "faster_whisper":
+        stt = SelfHostedSTTProvider(settings.stt_endpoint)
     elif settings.sarvam_api_key:
         stt = SarvamSTTProvider(api_key=settings.sarvam_api_key, model=settings.stt_model)
     else:
@@ -163,6 +167,9 @@ def build_default_engine(session: SessionState) -> SpeechToSpeechEngine:
     # LLM (Sarvam-only production baseline or configurable mock)
     if getattr(settings, "llm_provider", "sarvam").lower() == "mock":
         llm = MockLLMProvider()
+    elif getattr(settings, "llm_provider", "sarvam").lower() == "vllm":
+        # vLLM speaks the same OpenAI-style API; the key is unused but must be non-empty.
+        llm = SarvamLLMProvider(api_key="self-hosted", model=settings.llm_model, base_url=settings.llm_base_url)
     elif settings.sarvam_api_key:
         llm = SarvamLLMProvider(api_key=settings.sarvam_api_key, model=settings.llm_model)
     else:
@@ -207,7 +214,11 @@ def build_default_engine(session: SessionState) -> SpeechToSpeechEngine:
         effective_speaker = effective_voice_id or settings.get_speaker_for_language("en-IN")
 
     tts_prov = getattr(settings, "tts_provider", "sarvam").lower()
-    if tts_prov == "elevenlabs" and settings.elevenlabs_api_key:
+    self_hosted_tts = tts_prov == "selfhosted"
+    if self_hosted_tts:
+        tts = SelfHostedTTSProvider(settings.tts_endpoint, sample_rate=settings.sample_rate,
+                                    plan=normalize_plan(getattr(session, "voice_plan", "standard")))
+    elif tts_prov == "elevenlabs" and settings.elevenlabs_api_key:
         tts = ElevenLabsTTSProvider(
             api_key=settings.elevenlabs_api_key,
             **({"voice_id": effective_voice_id} if effective_voice_id else {})
@@ -243,7 +254,7 @@ def build_default_engine(session: SessionState) -> SpeechToSpeechEngine:
     # the backup, used only if ElevenLabs cannot be reached, so a call never goes silent.
     try:
         _cs_tts = (session_speech_cfg.get("custom_settings") or {}).get("tts") if isinstance(session_speech_cfg, dict) else None
-        if (isinstance(_cs_tts, dict) and str(_cs_tts.get("provider", "")).strip().lower() == "elevenlabs"
+        if (not self_hosted_tts and isinstance(_cs_tts, dict) and str(_cs_tts.get("provider", "")).strip().lower() == "elevenlabs"
                 and str(_cs_tts.get("voice_id") or "").strip() and settings.elevenlabs_api_key):
             _backup = None if isinstance(tts, (MockTTSProvider, ElevenLabsTTSProvider)) else tts
             tts = ElevenLabsTTSProvider.from_agent_settings(settings.elevenlabs_api_key, _cs_tts, fallback=_backup)
@@ -267,7 +278,8 @@ def build_default_engine(session: SessionState) -> SpeechToSpeechEngine:
         )
 
     # Voice picked for this agent in the dashboard wins over the routing table.
-    tts = _apply_agent_voice(session, settings, tts)
+    if not self_hosted_tts:  # paid per-agent voices must not override the self-hosted model
+        tts = _apply_agent_voice(session, settings, tts)
     # RAG & Tools
     if settings.rag_use_mock:
         rag = MockRAGProvider()

@@ -86,11 +86,13 @@ def _template(idea: str, biz: str, agent: str, lang: str) -> WriteMessageRespons
 
 
 async def _ai_write(idea: str, biz: str, agent: str, lang: str) -> Optional[WriteMessageResponse]:
-    key = (settings.SARVAM_API_KEY or "").strip()
+    self_hosted = settings.SELF_HOSTED_LLM_URL.rstrip("/")
+    key = "self-hosted" if self_hosted else (settings.SARVAM_API_KEY or "").strip()
     if not key:
         return None
     payload = {
-        "model": getattr(settings, "SARVAM_LLM_MODEL", None) or "sarvam-105b-conversations",
+        "model": (settings.SELF_HOSTED_LLM_MODEL if self_hosted
+                  else getattr(settings, "SARVAM_LLM_MODEL", None) or "sarvam-105b-conversations"),
         "temperature": 0.4,
         "max_tokens": 600,
         "messages": [
@@ -100,7 +102,7 @@ async def _ai_write(idea: str, biz: str, agent: str, lang: str) -> Optional[Writ
     }
     try:
         async with httpx.AsyncClient(timeout=25.0) as client:
-            r = await client.post("https://api.sarvam.ai/v1/chat/completions",
+            r = await client.post(f"{self_hosted or 'https://api.sarvam.ai/v1'}/chat/completions",
                                   headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"}, json=payload)
         if r.status_code != 200:
             logger.warning(f"[ASSIST] writer AI returned {r.status_code}")

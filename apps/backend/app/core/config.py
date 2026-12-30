@@ -4,11 +4,13 @@ Loads and validates all typed environment variables via Pydantic BaseSettings.
 """
 
 
+from pathlib import Path
 import json
 import os
 
 from pydantic import AliasChoices, Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from dotenv import load_dotenv
 
 PRODUCTION_ENV_NAMES = frozenset({"production", "prod"})
 _LOCAL_DEV_DATABASE_URL = "postgresql+asyncpg://callwise_local:placeholder@127.0.0.1:5432/callwise_local"
@@ -16,9 +18,19 @@ _PUBLIC_WHATSAPP_VERIFY_TOKEN = "edu_voice_whatsapp_verify_token"
 _PUBLIC_DEMO_CHALLENGE_SECRET = "swaram-investor-demo-v1"
 
 
+# Local runs: every backend service shares apps/backend/.env. The file is absent in
+# containers and on servers, where the previous behaviour applies.
+_SHARED_ENV = next((p / "backend" / ".env" for p in Path(__file__).resolve().parents if p.name == "apps"), None)
+if _SHARED_ENV is not None and _SHARED_ENV.is_file():
+    # Also export it, for settings read with os.getenv. Terminal variables still win.
+    load_dotenv(_SHARED_ENV, override=False, interpolate=False, encoding="utf-8-sig")
+else:
+    _SHARED_ENV = None
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=_SHARED_ENV or ".env",
         env_file_encoding="utf-8",
         extra="ignore",
         case_sensitive=True,
@@ -84,6 +96,9 @@ class Settings(BaseSettings):
     GROQ_TEMPERATURE: float = 0.2
     GROQ_MAX_TOKENS: int = 1024
     SARVAM_API_KEY: str = ""
+    # Self-hosted OpenAI-compatible LLM (vLLM). When set, it replaces the Sarvam and Groq LLM calls.
+    SELF_HOSTED_LLM_URL: str = ""             # e.g. http://127.0.0.1:8200/v1
+    SELF_HOSTED_LLM_MODEL: str = "Qwen/Qwen2.5-7B-Instruct-AWQ"
 
     # 4. Embeddings & RAG
     EMBEDDING_MODEL: str = "BAAI/bge-m3"
