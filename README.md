@@ -32,14 +32,20 @@ npm.cmd ci --prefix apps/dashboard
 
 The engine runs offline with mock providers. Check [health](http://127.0.0.1:8000/health) and [readiness](http://127.0.0.1:8000/ready). See the [engine guide](apps/voice-engine/readme.md) for the WebSocket contract and provider options.
 
+## Single environment file
+
+The workspace launcher reads a private `.env` from the repository root or, if absent, `~/.ssh/Callwise-Production-Env/.env`. It uses one file at a time. Copy [the template](.env.example) to the repository root as `.env` for isolated local testing. Keep the file out of Git. Use literal values without variable substitution. Offline verification and mock mode skip the file.
+
+[Service settings](scripts/service_env.py) map BACKEND_PORT, DASHBOARD_PORT, GATEWAY_PORT and VOICE_ENGINE_PORT to PORT. DASHBOARD_BACKEND_INTERNAL_URL includes /api/v1 and GATEWAY_BACKEND_INTERNAL_URL points to the API root. Each service gets only its listed keys. Never load all settings into a shell or expose credentials through NEXT_PUBLIC variables. Restart affected services after edits.
+
 ## Integrated testing
 
 Prepare an isolated database and configure the services before starting them. The launcher disables outbound campaigns and demo dialing. Use synthetic workspaces and numbers for testing.
 
-- Dashboard: set SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY in apps/dashboard/.env.local. Keep service-role keys outside the dashboard. Configure BACKEND_INTERNAL_URL and PUBLIC_SITE_URL per deployment.
+- Dashboard: set SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY in the single private file. Keep service-role keys outside the dashboard. Configure BACKEND_INTERNAL_URL and PUBLIC_SITE_URL per deployment.
 - Backend: set DATABASE_URL, Supabase settings and INTERNAL_SERVICE_KEY. See [backend settings](apps/backend/app/core/config.py). For agent-specific voice access, copy apps/backend/voice_access.example.json to apps/backend/voice_access.json and map organization IDs to approved agent ID lists. Keep that file private.
 - Gateway: configure authorized Exotel account credentials, number routes and webhook authentication in the environment. See [gateway settings](apps/telephony-gateway/backend/app/services/telephony/config.py). Use the same internal service key as the API.
-- Voice engine: configure speech credentials on the server only. The optional account-check and live-engine commands use CALLWISE_SSH_HOST and CALLWISE_SSH_KEY from the process environment or the ignored .env.ssh.local file. Connected sessions can consume provider credits.
+- Voice engine: configure speech credentials in the private file. The optional account-check and live-engine commands require a privately configured OpenSSH alias named `callwise-production` and a trusted host key. Keep the connection details in your personal SSH config. Offline development needs no server access. Connected sessions can consume provider credits.
 
 Build the dashboard with npm.cmd run build --prefix apps/dashboard. The build downloads Google Fonts. Start each service in a separate terminal with the engine already running.
 

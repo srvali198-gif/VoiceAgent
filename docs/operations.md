@@ -13,10 +13,16 @@ The server uses one release link per service under /opt/callwise. Keep the links
 
 Use loopback bindings behind the existing reverse proxy and gateway tunnel. The dashboard systemd working directory is dashboard/.next/standalone. Keep Python environments separate on the server. Never run both systemd and Compose on these same ports.
 
+## Production settings
+
+Use /etc/callwise/.env owned by root with mode 0600. Each callwise service has a systemd drop-in that clears old EnvironmentFile directives, reads this file, and prefixes the original ExecStart with /usr/bin/python3 -IS /etc/callwise/service_env.py SERVICE. Install the reviewed scripts/service_env.py there with root ownership. The wrapper filters keys before executing the original command. Keep the routing JSON and runtime data in place. SSH client settings belong only on the laptop. Dashboard build credentials are excluded from runtime.
+
+Use sudoedit /etc/callwise/.env for changes. Check for active sessions before restarting affected units. Restart the gateway last and check health, readiness and the dashboard. The laptop and server copies are independent. Never print the resolved environment or commit it.
+
 ## Stage without production traffic
 
 1. Run the checks in the [workspace guide](../README.md). Run python scripts/package_release.py from a reviewed index. The resulting source archive and SHA-256 file are in dist. Record the digest in the release approval. The archive excludes local secrets, built assets, operating data and systemd configuration.
-2. On a separate staging machine, prepare infrastructure/env/{backend,dashboard,gateway,voice-engine}.env from the four example files. Use a separate test database, matching internal service keys across the Python services, isolated provider accounts and test numbers. Keep these files private. Add account-specific Exotel credentials to the backend for recording retrieval as needed.
+2. On a separate staging machine, prepare one private .env at the project root from .env.example. Use a separate test database, matching internal service keys across the Python services, isolated provider accounts and test numbers. Keep this file private. Set GATEWAY_DATABASE_URL separately if a staging gateway needs database access. Add account-specific Exotel credentials to the backend for recording retrieval as needed.
 3. Validate the Compose topology with docker compose config --no-env-resolution --quiet. Once test settings are installed, use docker compose config --quiet and docker compose up --build --wait. The staging file binds loopback only and disables outbound dialing. Check python scripts/health.py on the host. A valid Compose file alone does not demonstrate that images start.
 4. Verify authentication, denied cross-workspace requests, publishing a voice, incoming audio, interruption, hang-up, transcript turns, recording playback, credits and safe retries. Never use the production phone routes for a staging test. Stop the stack with docker compose down without removing volumes.
 

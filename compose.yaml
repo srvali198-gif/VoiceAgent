@@ -9,23 +9,79 @@ services:
   backend:
     <<: *defaults
     build: ./apps/backend
-    env_file: ./infrastructure/env/backend.env
     environment:
       ENVIRONMENT: production
+      TELEPHONY_ENABLE_OUTBOUND_CALLS: "false"
+      TELEPHONY_OUTBOUND_KILL_SWITCH: "true"
       TELEPHONY_GATEWAY_URL: http://gateway:8000
       ENABLE_OUTBOUND_CAMPAIGNS: "false"
       OUTBOUND_KILL_SWITCH: "true"
       PUBLIC_DEMO_OUTBOUND_ENABLED: "false"
+      DEBUG:
+      VERSION:
+      SUPABASE_URL:
+      SUPABASE_JWKS_URL:
+      SUPABASE_ANON_KEY:
+      CORS_ORIGINS:
+      PUBLIC_WEBHOOK_BASE_URL:
+      BILLING_PAGE_URL:
+      DEMO_EMERGENCY_KILL_SWITCH:
+      CALLBACK_ENABLED:
+      MISSED_CALL_CALLBACK_ENABLED:
+      WHATSAPP_CHATBOT_ENABLED:
+      DID_POOL:
+      DATABASE_URL:
+      SUPABASE_SERVICE_ROLE_KEY:
+      SARVAM_API_KEY:
+      EXOTEL_ACCOUNT_SID:
+      EXOTEL_API_KEY:
+      EXOTEL_API_TOKEN:
+      EXOTEL_WEBHOOK_SECRET:
+      DEMO_CHALLENGE_SECRET:
+      EXOTEL_PREMIUM_ACCOUNT_SID:
+      INTERNAL_SERVICE_KEY:
+      WHATSAPP_PROVIDER:
+      VOICE_ENGINE_URL: http://voice-engine:8000
     ports: ["127.0.0.1:8001:8000"]
   voice-engine:
     <<: *defaults
     build: ./apps/voice-engine
     platform: linux/amd64
-    env_file: ./infrastructure/env/voice-engine.env
     environment:
       RAG_USE_MOCK: "false"
       RAG_ENDPOINT: http://backend:8000/api/v1/internal/knowledge/retrieve
       WHATSAPP_INTENT_ENDPOINT: "http://backend:8000/api/v1/organizations/{organization_id}/calls/{call_id}/whatsapp-intents"
+      APP_ENV:
+      DEBUG:
+      LOG_LEVEL:
+      SUPABASE_URL:
+      LOG_CONVERSATION_TEXT:
+      VOICE_ENGINE_CORS_ORIGINS:
+      LLM_MODEL:
+      LLM_PROVIDER:
+      STT_PROVIDER:
+      TTS_PROVIDER:
+      VAD_PROVIDER:
+      SAMPLE_RATE:
+      CHANNELS:
+      FRAME_DURATION_MS:
+      TTS_SPEAKER:
+      VOICE_ID:
+      AGENT_NAME:
+      STT_MODEL:
+      TTS_MODEL:
+      RAG_TIMEOUT_SECONDS:
+      ELEVENLABS_MODEL:
+      TTS_ROUTE_FIRST_AUDIO_TIMEOUT_MS:
+      ELEVENLABS_VOICE_HI:
+      ELEVENLABS_VOICE_EN:
+      SARVAM_API_KEY:
+      SUPABASE_SECRET_KEY:
+      ELEVENLABS_API_KEY:
+      INTERNAL_SERVICE_KEY:
+      WHATSAPP_ENABLED:
+      TTS_TELUGU_SPEAKER:
+      TTS_TRANSPORT:
     ports: ["127.0.0.1:8000:8000"]
     volumes: ["voice-cache:/app/data"]
     healthcheck:
@@ -41,7 +97,6 @@ services:
     build:
       context: ./apps/telephony-gateway
       dockerfile: backend/Dockerfile
-    env_file: ./infrastructure/env/gateway.env
     environment:
       ENVIRONMENT: production
       TELEPHONY_BACKEND_INTERNAL_URL: http://backend:8000
@@ -49,6 +104,36 @@ services:
       TELEPHONY_ENABLE_OUTBOUND_CALLS: "false"
       TELEPHONY_OUTBOUND_KILL_SWITCH: "true"
       TELEPHONY_EXOTEL_ALLOW_UNAUTHENTICATED: "false"
+      DATABASE_URL: ${GATEWAY_DATABASE_URL:-}
+      TELEPHONY_ENVIRONMENT:
+      GATEWAY_PUBLIC_HOST:
+      GATEWAY_PUBLIC_WS_SCHEME:
+      TELEPHONY_VOICE_ENGINE_ENABLED:
+      TELEPHONY_SIGNATURE_VERIFICATION_ENABLED:
+      CORS_ORIGINS:
+      EXOTEL_EXOPHONE:
+      EXOTEL_BASE_URL:
+      HUMAN_HANDOFF_ENABLED:
+      HUMAN_HANDOFF_NUMBER:
+      DID_RESOLVE_TIMEOUT_MS:
+      TELEPHONY_DEFAULT_COUNTRY_CODE:
+      TELEPHONY_MAX_ACTIVE_SESSIONS:
+      TELEPHONY_SESSION_TIMEOUT_SECONDS:
+      TELEPHONY_MAX_SESSION_DURATION_SECONDS:
+      TELEPHONY_VOICE_ENGINE_SAMPLE_RATE:
+      EXOTEL_ALLOWED_IPS:
+      TELEPHONY_DID_RESOLVE_TIMEOUT_MS:
+      EXOTEL_PREMIUM_EXOPHONES:
+      EXOTEL_PREMIUM_BASE_URL:
+      EXOTEL_ACCOUNT_SID:
+      EXOTEL_API_KEY:
+      EXOTEL_API_TOKEN:
+      EXOTEL_APPLET_TOKEN:
+      TELEPHONY_WEBHOOK_SECRET:
+      EXOTEL_PREMIUM_ACCOUNT_SID:
+      EXOTEL_PREMIUM_API_KEY:
+      EXOTEL_PREMIUM_API_TOKEN:
+      INTERNAL_SERVICE_KEY:
     ports: ["127.0.0.1:8002:8000"]
     depends_on:
       backend: {condition: service_healthy}
@@ -56,9 +141,14 @@ services:
   dashboard:
     <<: *defaults
     build: ./apps/dashboard
-    env_file: ./infrastructure/env/dashboard.env
     environment:
       BACKEND_INTERNAL_URL: http://backend:8000/api/v1
+      NEXT_TELEMETRY_DISABLED:
+      SUPABASE_URL:
+      SUPABASE_PUBLISHABLE_KEY:
+      UI_PREVIEW_MOCK:
+      NEXT_PUBLIC_USE_MOCK_FALLBACK:
+      PUBLIC_SITE_URL:
     ports: ["127.0.0.1:3000:3000"]
     depends_on:
       backend: {condition: service_healthy}

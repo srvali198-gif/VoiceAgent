@@ -16,7 +16,7 @@ def main():
     for name in paths:
         p = Path(name.lower())
         if (set(p.parts) & {"node_modules", ".next", "recordings", ".venv", ".data", "__pycache__"}
-            or p.name.startswith(".env") or p.suffix in {".pem", ".env", ".key", ".pfx", ".log", ".bak"}
+            or (p.name.startswith(".env") and name != ".env.example") or p.suffix in {".pem", ".env", ".key", ".pfx", ".log", ".bak"}
             or p.name in {"voice_access.json", "fast_inbound.json", "coached_routes.json"}
             or name.startswith("apps/voice-engine/data/")):
             raise SystemExit("Private or generated path in release: " + name)
